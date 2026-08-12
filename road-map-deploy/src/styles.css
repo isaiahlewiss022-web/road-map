@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-bg: #0a0a0b;
+  --color-bg-elevated: #121214;
+  --color-bg-subtle: #1a1a1e;
+  --color-bg-hover: #222228;
+  --color-fg: #f0f0f2;
+  --color-fg-muted: #9b9ba6;
+  --color-fg-subtle: #6e6e78;
+  --color-border: #2a2a32;
+  --color-border-strong: #3a3a46;
+  --color-builder: #6b9e8f;
+  --color-builder-fg: #0a0a0b;
+  --color-builder-dim: color-mix(in oklab, #6b9e8f 18%, transparent);
+  --color-librarian: #8b93a7;
+  --color-librarian-dim: color-mix(in oklab, #8b93a7 16%, transparent);
+  --color-calc: #9a9078;
+  --color-calc-dim: color-mix(in oklab, #9a9078 16%, transparent);
+  --color-language: #7d8f9e;
+  --color-language-dim: color-mix(in oklab, #7d8f9e 16%, transparent);
+  --color-venture: #8c8374;
+  --color-venture-dim: color-mix(in oklab, #8c8374 14%, transparent);
+  --color-danger: #c45c5c;
+  --color-warn: #b89a5e;
+  --color-success: #6b9e8f;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-soft: 0 1px 0 color-mix(in oklab, white 4%, transparent),
+    0 12px 40px color-mix(in oklab, black 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-builder) 35%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-stats {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .surface {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+  }
+  .surface-subtle {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+  }
+}
+
+.app-bg {
+  background:
+    radial-gradient(
+      1200px 600px at 10% -10%,
+      color-mix(in oklab, var(--color-builder) 7%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      color-mix(in oklab, var(--color-librarian) 6%, transparent),
+      transparent 55%
+    ),
+    var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.check-pop {
+  animation: check-pop 220ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
